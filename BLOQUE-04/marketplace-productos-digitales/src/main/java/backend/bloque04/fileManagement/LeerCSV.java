@@ -24,6 +24,7 @@ public class LeerCSV {
         try {
             Path p = Path.of(ruta);
             try (Reader lector = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+                // indico que el separador es ;
                 CSVParser parser = new CSVParserBuilder().withSeparator(';').build();
                 try (CSVReader csvReader = new CSVReaderBuilder(lector).withCSVParser(parser).build()) {
                     // saltar encabezado
@@ -31,16 +32,17 @@ public class LeerCSV {
 
                     String[] linea;
                     while ((linea = csvReader.readNext()) != null) {
-                        if (linea.length < 6) {
+                        if (linea.length != 6) {
                             System.out.println("Linea invalida --> se ignora: " + java.util.Arrays.toString(linea));
                             continue;
                         }
                         // sku0;tipo1;nombre2;precioBase3;extra4;etiquetas5
                         String sku = linea[0].trim();
-                        String tipo = linea[1].trim().toUpperCase();
-                        String nombre = linea[2].trim();
+                        String tipo = linea[1].trim().toUpperCase(); // lo paso a mayusculas para evitar problemas
+                        String nombre = linea[2].trim().toLowerCase();
                         double precioBase = Double.parseDouble(linea[3].trim());
                         String extra = linea[4].trim();
+                        // como las etiquetas vienen separadas por | las separo, y cargo una por una en una lista
                         String[] etiquetasArray = linea[5].trim().split("\\|");
                         List<Etiqueta> etiquetas = new ArrayList<>();
                         for (String t : etiquetasArray) etiquetas.add(new Etiqueta(t.trim()));

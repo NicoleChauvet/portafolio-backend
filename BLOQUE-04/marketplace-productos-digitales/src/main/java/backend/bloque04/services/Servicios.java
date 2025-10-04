@@ -1,8 +1,7 @@
 package backend.bloque04.services;
 
 import backend.bloque04.fileManagement.LeerCSV;
-import backend.bloque04.entities.ProductoDigital;
-import backend.bloque04.entities.Etiqueta;
+import backend.bloque04.entities.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,8 +18,8 @@ public class Servicios {
 
         for (ProductoDigital producto : catalogo) {
             if (producto == null) continue;
-            String tipo = producto.getClass().getSimpleName();
-            mapa.computeIfAbsent(tipo, k -> new ArrayList<>()).add(producto);
+            String tipo = producto.getClass().getSimpleName(); // primero obtenemos tipo real de la clase y despues obtenemos su nombre (para poder depender del tipo de objeto en si) 
+            mapa.computeIfAbsent(tipo, k -> new ArrayList<>()).add(producto); // este metodo lo que hace es, obtener en el mapa la lista asociada al tipo, sino existe crearla, y despues agregar el producto
         }
         return mapa;
     }
@@ -33,7 +32,7 @@ public class Servicios {
             if (producto == null || producto.getEtiquetas() == null) continue;
             for (Etiqueta etiqueta : producto.getEtiquetas()) {
                 if (etiqueta == null || etiqueta.getNombre() == null) continue;
-                String raw = etiqueta.getNombre();
+                String raw = etiqueta.getNombre().toLowerCase();
                 String[] parts = raw.split("\\|");
                 for (String p : parts) {
                     String clave = p.trim();

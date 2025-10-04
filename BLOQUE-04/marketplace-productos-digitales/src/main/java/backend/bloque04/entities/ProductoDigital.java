@@ -21,7 +21,7 @@ public abstract class ProductoDigital {
 
     // getter para el sku al ser equals/hashCode (es decir, al necesitar tener clave unica y no distingir mayusculas y minusculas)
     public void setSku(String sku) {
-        this.sku = sku.toLowerCase(); // almacenar siempre en minúsculas
+        this.sku = sku.toUpperCase(); // almacenar siempre en minúsculas
     }
 
     // metodos abstractos --> las clases hijas los van a implementar

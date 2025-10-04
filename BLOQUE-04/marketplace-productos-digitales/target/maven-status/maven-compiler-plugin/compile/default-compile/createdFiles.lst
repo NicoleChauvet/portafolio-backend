@@ -2,8 +2,8 @@ backend\bloque04\fileManagement\LeerCSV.class
 backend\bloque04\Main.class
 backend\bloque04\entities\App.class
 backend\bloque04\entities\ProductoDigital.class
+backend\bloque04\entities\ItemNotFoundException.class
 backend\bloque04\entities\CursoOnline.class
 backend\bloque04\entities\Ebook.class
 backend\bloque04\services\Servicios.class
 backend\bloque04\entities\Etiqueta.class
-backend\bloque04\entities\Excepción.class
