@@ -2,7 +2,7 @@ package backend.simulacro.repositories;
 
 import backend.simulacro.entities.Puesto;
 
-public abstract class PuestoRepository extends Repository<Puesto, Integer> {
+public class PuestoRepository extends Repository<Puesto, Integer> {
 
     public PuestoRepository() {
         super();

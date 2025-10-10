@@ -118,7 +118,7 @@
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
           <configuration>
-            <mainClass>backend.simulacro.App</mainClass>
+            <mainClass>backend.simulacro.app.App</mainClass>
           </configuration>
         </plugin>
         <!--plugin maven-jar-plugin para empaquetar el proyecto -->
@@ -127,7 +127,7 @@
           <configuration>
             <archive>
               <manifest>
-                <mainClass>backend.simulacro.App</mainClass>
+                <mainClass>backend.simulacro.app.App</mainClass>
               </manifest>
             </archive>
           </configuration>

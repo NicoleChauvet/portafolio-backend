@@ -54,3 +54,5 @@ public abstract class Repository<T, K> {
 
     public abstract T findByName(String name);
 }
+
+// para hacer querys genéricas se puede usar Criteria API de JPA --> ver en https://docs.google.com/document/d/1fReBUqLywj27CYWhBx1km-Na3TOA7eF4KJcuJAQbzxw/edit?tab=t.0

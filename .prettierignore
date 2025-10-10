@@ -1,0 +1,20 @@
+# Archivos Java (se formatean con el formateador de Java)
+*.java
+
+# Archivos de build
+target/
+build/
+dist/
+node_modules/
+
+# Archivos de configuración específicos
+*.properties
+*.xml
+*.class
+
+# Archivos de logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
