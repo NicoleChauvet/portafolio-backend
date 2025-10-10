@@ -2,6 +2,7 @@ package backend.parcial.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -54,15 +55,15 @@ public class LegoSets {
     @Column(name = "LIST_PRICE", precision = 10, scale = 2)
     private Double listPrice;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "THEME_ID", referencedColumnName = "ID", foreignKey = @ForeignKey(name = "FK_LEGO_SET_THEME"))
     private Themes theme;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AGE_GROUP_ID", referencedColumnName = "ID", foreignKey = @ForeignKey(name = "FK_LEGO_SET_AGE_GROUP"))
     private AgeGroups ageGroup;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "COUNTRY_ID", referencedColumnName = "ID", foreignKey = @ForeignKey(name = "FK_LEGO_SET_COUNTRY"))
     private Countries country;
 
