@@ -96,7 +96,7 @@ public abstract class Repository<T, K> {
      */
     public T getByName(String name) {
         // Construimos la query JPQL dinámicamente usando el nombre de la clase T
-        String jpql = "SELECT e FROM " + getEntityClass().getSimpleName() + " e WHERE e.nombre = :name";
+        String jpql = "SELECT e FROM " + getEntityClass().getSimpleName() + " e WHERE e.name = :name";
         
         TypedQuery<T> query = manager.createQuery(jpql, getEntityClass());
         query.setParameter("name", name); // asigna el parámetro ':name' al valor pasado

@@ -38,7 +38,7 @@ public class Themes {
     @Column(name = "NAME", nullable = false, length = 120, unique = true)
     private String name;
 
-    @OneToMany(mappedBy = "themeId", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "theme", fetch = FetchType.LAZY)
     @Builder.Default
     private Set<LegoSets> legoSets = new HashSet<>();
     

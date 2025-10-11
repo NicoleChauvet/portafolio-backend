@@ -20,5 +20,16 @@ public class CountriesRepository extends Repository<Countries, Integer> {
                 .getSingleResult();
     }
 
+    public Countries findByName(String name) {
+        String jpql = "SELECT c FROM Countries c WHERE c.name = :name";
+        return this.manager
+            .createQuery(jpql, Countries.class)
+            .setParameter("name", name)
+            .getResultList()
+            .stream()
+            .findFirst()
+            .orElse(null);
+    }
+
     
 }

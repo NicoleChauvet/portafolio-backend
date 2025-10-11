@@ -15,6 +15,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Builder;
+import java.math.BigDecimal;
 
 // de JPA
 @Entity
@@ -50,10 +51,10 @@ public class LegoSets {
     private Integer pieceCount;
 
     @Column(name = "STAR_RATING", precision = 3, scale = 1)
-    private Double starRating;
+    private BigDecimal starRating;
 
     @Column(name = "LIST_PRICE", precision = 10, scale = 2)
-    private Double listPrice;
+    private BigDecimal listPrice;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "THEME_ID", referencedColumnName = "ID", foreignKey = @ForeignKey(name = "FK_LEGO_SET_THEME"))

@@ -18,7 +18,7 @@ public class DbContext {
      * - Obtiene un EntityManager desde esa fábrica.
      */
     private DbContext() {
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("empleados");
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("legoSets");
         manager = emf.createEntityManager();
     }
 

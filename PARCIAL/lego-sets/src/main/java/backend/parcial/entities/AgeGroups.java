@@ -38,7 +38,7 @@ public class AgeGroups {
     @Column(name = "CODE", nullable = false, length = 16, unique = true)
     private String code;
 
-    @OneToMany(mappedBy = "ageGroupId", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "ageGroup", fetch = FetchType.LAZY)
     @Builder.Default
     private Set<LegoSets> legoSets = new HashSet<>();
 

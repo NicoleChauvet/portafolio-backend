@@ -2,6 +2,7 @@ package backend.parcial.services;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Set;
@@ -59,11 +60,15 @@ public class LegoSetsService implements IService<LegoSets, Integer> {
         return this.legoSetsRepository.findByName(name);
     }
 
+    public LegoSets getByName(String name) {
+        return this.legoSetsRepository.getByName(name);
+    }
+
     @Override
     public LegoSets getOrCreateByName(String name) {
         LegoSets legoSet;
         try {
-            legoSet = this.findByName(name);
+            legoSet = this.getByName(name);
         } catch (Exception e) {
             legoSet = new LegoSets();
             legoSet.setSetName(name);
@@ -84,7 +89,7 @@ public class LegoSetsService implements IService<LegoSets, Integer> {
     }
 
     private LegoSets procesarLinea(String linea) {
-        // prodId setName prodDesc reviewDifficulty pieceCount starRating listPrice themeId ageGroupId countryId
+        // prodId setName prodDesc reviewDifficulty pieceCount starRating listPrice theme ageGroup countryCode
         //  0     1      2       3         4         5          6         7        8        9          10
         String[] tokens = linea.split(",");
 
@@ -95,8 +100,8 @@ public class LegoSetsService implements IService<LegoSets, Integer> {
         lego.setProdDesc(tokens[2]);
         lego.setReviewDifficulty(tokens[3]);
         lego.setPieceCount(Integer.parseInt(tokens[4]));
-        lego.setStarRating(Double.parseDouble(tokens[5]));
-        lego.setListPrice(Double.parseDouble(tokens[6]));
+        lego.setStarRating(new BigDecimal(tokens[5]));
+        lego.setListPrice(new BigDecimal(tokens[6]));
         var themes = themesService.getOrCreateByName(tokens[7]);
         lego.setTheme(themes);
         var ageGroup = ageGroupsService.getOrCreateByName(tokens[8]);

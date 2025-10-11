@@ -40,7 +40,7 @@ public class Countries {
     @Column(name = "NAME", nullable = false, length = 100)
     private String name;
 
-    @OneToMany(mappedBy = "countryId", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "country", fetch = FetchType.LAZY)
     @Builder.Default
     private Set<LegoSets> legoSets = new HashSet<>();
     

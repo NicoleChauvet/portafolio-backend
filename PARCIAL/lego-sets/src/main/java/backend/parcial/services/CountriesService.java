@@ -48,15 +48,18 @@ public class CountriesService implements IService<Countries, Integer> {
         return this.countriesRepository.findByCode(code);
     }
 
+    public Countries findByName(String name) {
+        return this.countriesRepository.findByName(name);
+    }
+
     @Override
-    public Countries getOrCreateByName(String code) {
-        Countries countries;
-        try {
-            countries = this.findByCode(code);
-        } catch (Exception e) {
+    public Countries getOrCreateByName(String name) {
+        Countries countries = countriesRepository.getByName(name);
+        if (countries == null) {
             countries = new Countries();
-            countries.setCode(code);
-            this.save(countries);
+            countries.setName(name);
+            countries.setCode(name.substring(0, Math.min(3, name.length())).toUpperCase()); // Generar un código basado en el nombre
+            countriesRepository.create(countries);
         }
         return countries;
     }
